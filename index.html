@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prepara SENAI – Miguel Emídio Daniel</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f4f7fc;
+            color: #1e2b3c;
+            line-height: 1.8;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0%,100% { text-shadow: 0 0 4px rgba(245,166,35,0.2); }
+            50% { text-shadow: 0 0 20px rgba(245,166,35,0.6); }
+        }
+        @keyframes flutuar {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes piscar {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        @keyframes moverLateral {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+        .anim-flutuar { animation: flutuar 3s ease-in-out infinite; }
+        .anim-girar { animation: girar 6s linear infinite; }
+        .anim-piscar { animation: piscar 1.5s ease-in-out infinite; }
+        .anim-mover { animation: moverLateral 2.5s ease-in-out infinite; }
+
+        .ilustracao {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            font-size: 2.8rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .ilustracao .figura {
+            display: inline-flex;
+            background: #eaf0fa;
+            border-radius: 40px;
+            padding: 0.8rem 1.6rem;
+            font-size: 2.4rem;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .ilustracao .figura:hover {
+            transform: scale(1.15);
+            background: #dce6f2;
+        }
+
+        /* ===== HEADER ===== */
+        .topbar {
+            background: linear-gradient(135deg, #0a2b4e, #1a4b7a);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .topbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .topbar .logo .logo-svg {
+            height: 34px;
+            width: auto;
+        }
+        .topbar .nav-links {
+            display: flex;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+            font-weight: 500;
+        }
+        .topbar .nav-links a {
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            transition: 0.2s;
+            color: white;
+        }
+        .topbar .nav-links a:hover {
+            background: rgba(255,255,255,0.15);
+            transform: scale(1.05);
+        }
+        .topbar .nav-links .active {
+            background: #f5a623;
+            color: #0a2b4e;
+        }
+
+        /* ===== LAYOUT ===== */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 290px;
+            background: #ffffff;
+            border-right: 1px solid #dce6f2;
+            padding: 1.8rem 1.2rem;
+            flex-shrink: 0;
+            overflow-y: auto;
+            height: calc(100vh - 70px);
+            position: sticky;
+            top: 70px;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.02);
+        }
+        .sidebar h3 {
+            color: #0a2b4e;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #f5a623;
+            padding-bottom: 0.6rem;
+            letter-spacing: -0.3px;
+        }
+        .sidebar .menu-group {
+            margin-bottom: 2rem;
+        }
+        .sidebar .menu-group h4 {
+            font-weight: 700;
+            color: #1a4b7a;
+            margin: 0.8rem 0 0.4rem;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .sidebar .menu-group a {
+            display: block;
+            padding: 0.5rem 0.8rem 0.5rem 1.4rem;
+            border-radius: 10px;
+            color: #2c4058;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            margin: 0.2rem 0;
+        }
+        .sidebar .menu-group a:hover {
+            background: #eaf0fa;
+            color: #0a2b4e;
+            transform: translateX(6px);
+        }
+        .sidebar .menu-group a.active-page {
+            background: #0a2b4e;
+            color: white;
+        }
+
+        /* ===== MAIN ===== */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 3rem;
+            background: #f8faff;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* ===== PÁGINAS ===== */
+        .page {
+            display: none;
+            animation: fadeSlideUp 0.5s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        .page h1 {
+            font-size: 2.6rem;
+            color: #0a2b4e;
+            margin-bottom: 0.6rem;
+            border-bottom: 4px solid #f5a623;
+            padding-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .page h2 {
+            font-size: 1.8rem;
+            color: #1a4b7a;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid #f5a623;
+            padding-left: 1rem;
+        }
+        .page h3 {
+            font-size: 1.3rem;
+            color: #0a2b4e;
+            margin: 1.4rem 0 0.6rem;
+        }
+        .page h4 {
+            font-size: 1.1rem;
+            color: #1a4b7a;
+            margin: 1rem 0 0.4rem;
+        }
+        .page p, .page li {
+            font-size: 1.05rem;
+            color: #2c4058;
+            margin-bottom: 0.4rem;
+        }
+        .page ul, .page ol {
+            margin: 0.6rem 0 1.2rem 1.8rem;
+        }
+        .page .exemplo-box {
+            background: #eaf0fa;
+            border-left: 8px solid #f5a623;
+            padding: 1.2rem 1.8rem;
+            border-radius: 14px;
+            margin: 1.5rem 0;
+        }
+        .page .exemplo-box strong {
+            color: #0a2b4e;
+        }
+        .page .tabela-estudo {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .page .tabela-estudo th {
+            background: #0a2b4e;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .page .tabela-estudo td {
+            padding: 0.7rem 1.2rem;
+            border-bottom: 1px solid #e2ebf6;
+        }
+        .page .tabela-estudo tr:last-child td {
+            border-bottom: none;
+        }
+        .page .dica-prova {
+            background: #fff7e9;
+            border: 2px dashed #f5a623;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            font-weight: 500;
+        }
+        .page .exercicio-resolvido {
+            background: #f0f6fe;
+            padding: 1.2rem 1.8rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            border: 2px solid #b0c8e0;
+        }
+        .page .exercicio-resolvido .resolucao {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 2px solid #b0c8e0;
+            color: #1a4b7a;
+            font-weight: 500;
+        }
+        .page .passo-a-passo {
+            background: #f9faff;
+            padding: 1.2rem 1.8rem;
+            border-radius: 18px;
+            border-left: 8px solid #0a2b4e;
+            margin: 1.5rem 0;
+        }
+        .page .passo-a-passo li {
+            margin: 0.4rem 0;
+        }
+        .page .resumo-rapido {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.2rem 1.8rem;
+            border: 2px solid #f5a623;
+            margin: 1.5rem 0;
+        }
+        .page .resumo-rapido h3 {
+            color: #0a2b4e;
+            margin-top: 0;
+        }
+
+        /* ===== QUIZ E SIMULADO ===== */
+        .quiz-container {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem 2.5rem 3rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e2ebf6;
+            margin: 2.5rem 0 1.5rem;
+        }
+        .quiz-container h2 {
+            font-size: 2rem;
+            color: #0a2b4e;
+            margin-bottom: 0.2rem;
+        }
+        .quiz-container .sub {
+            color: #4e6a88;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        .quiz-question {
+            margin-bottom: 2.2rem;
+            border-bottom: 1px dashed #d7e2f0;
+            padding-bottom: 1.8rem;
+        }
+        .quiz-question:last-child {
+            border-bottom: none;
+        }
+        .quiz-question p {
+            font-weight: 600;
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+        }
+        .quiz-question .options label {
+            display: block;
+            margin: 0.4rem 0;
+            padding: 0.6rem 1rem 0.6rem 2.4rem;
+            background: #f8faff;
+            border-radius: 50px;
+            border: 1px solid #dce6f2;
+            cursor: pointer;
+            transition: 0.15s;
+            position: relative;
+        }
+        .quiz-question .options label:hover {
+            background: #e6f0fe;
+            border-color: #a5bedb;
+        }
+        .quiz-question .options input {
+            margin-right: 0.8rem;
+            accent-color: #0a2b4e;
+        }
+        .quiz-question .options label.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .quiz-question .options label.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .quiz-result {
+            margin-top: 0.6rem;
+            font-weight: 500;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .quiz-btn {
+            background: #0a2b4e;
+            color: white;
+            border: none;
+            padding: 0.9rem 2.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(10,43,78,0.15);
+        }
+        .quiz-btn:hover {
+            background: #f5a623;
+            color: #0a2b4e;
+            transform: scale(1.04) translateY(-2px);
+        }
+        .quiz-score {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0a2b4e;
+            margin-top: 1.2rem;
+        }
+
+        /* ===== BOTÕES ===== */
+        .btn-voltar {
+            display: inline-block;
+            background: #0a2b4e;
+            color: white;
+            padding: 0.6rem 2rem;
+            border-radius: 40px;
+            margin: 1.5rem 0 0.5rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .btn-voltar:hover {
+            background: #f5a623;
+            color: #0a2b4e;
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0a2b4e;
+            color: #cddae9;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-top: 5px solid #f5a623;
+            margin-top: 2rem;
+        }
+        .footer .frase-footer {
+            font-size: 1.3rem;
+            color: #f5a623;
+            font-style: italic;
+            margin: 1rem 0 0.5rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 840px) {
+            .app-container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid #dce6f2; padding: 1.2rem; }
+            .sidebar .menu-group { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+            .sidebar .menu-group a { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+            .main-content { padding: 1.5rem; }
+            .page h1 { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .topbar .logo { font-size: 1.2rem; }
+            .topbar .nav-links { gap: 0.4rem; }
+            .topbar .nav-links a { padding: 0.2rem 0.6rem; font-size: 0.8rem; }
+            .page h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOPBAR ===== -->
+    <header class="topbar">
+        <div class="logo">
+            🎯 Prepara
+            <svg class="logo-svg" version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447 122" width="447" height="122">
+                <style>.s0 { fill: #ffffff } .s1 { fill: #ff0000 }</style>
+                <g id="Background">
+                    <path id="Path 0" class="s0" d="m0 61v61h447v-122h-447z"/>
+                    <path id="Path 1" class="s1" d="m2 13v8c22 0 24 0.25 24 1.5 0 1.25-2 1.5-12 1.5h-12v16c22 0 24 0.25 24 1.5 0 1.25-2 1.5-12 1.5h-12v16c22 0 24 0.25 24 1.5 0 1.25-2 1.5-12 1.5h-12v17c22 0 24 0.25 24 1.5 0 1.25-2 1.5-12 1.5h-12v16c22 0 24 0.25 24 1.5 0 1.25-2 1.5-12 1.5h-12v16h439v-16c-21.06 0-23-0.25-23-1.5 0-1.25 1.94-1.5 11.5-1.5h11.5v-16c-21.06 0-23-0.25-23-1.5 0-1.25 1.94-1.5 11.5-1.5h11.5v-17c-21.06 0-23-0.25-23-1.5 0-1.25 1.94-1.5 11.5-1.5h11.5v-16c-21.06 0-23-0.25-23-1.5 0-1.25 1.94-1.5 11.5-1.5h11.5v-16c-21.06 0-23-0.25-23-1.5 0-1.25 1.94-1.5 11.5-1.5h11.5v-16h-439z"/>
+                    <path id="Path 2" class="s0" d="m71.5 19.99c-2.75 0.49-7.03 1.77-9.5 2.84-2.48 1.07-6.41 3.35-8.75 5.06-2.88 2.1-5.25 5.13-7.34 9.36-2.57 5.21-3.03 7.19-2.75 11.91 0.23 3.75 1.04 6.62 2.43 8.5 1.15 1.56 4.07 3.93 6.5 5.27 2.42 1.34 9.13 3.73 14.91 5.32 6.33 1.75 11.4 3.76 12.78 5.07 1.25 1.2 2.26 3.08 2.25 4.18-0.01 1.1-0.81 3.1-1.77 4.44-0.97 1.34-3.22 3.03-5.01 3.75-1.79 0.72-5.28 1.31-7.75 1.31-3.67 0-5.06-0.56-7.5-3-2.2-2.2-2.93-3.8-2.75-5.99l0.25-2.99-22.5-0.02c0 10.62 0.64 14.34 1.75 16.67 1 2.1 3.47 4.73 5.75 6.14 2.2 1.35 6.92 3.06 10.5 3.81 3.58 0.74 8.86 1.35 11.75 1.36 2.89 0.01 8.51-0.71 12.5-1.6 3.99-0.9 9.05-2.54 11.25-3.65 2.2-1.11 5.52-3.19 7.38-4.62 1.85-1.44 4.43-4.41 5.71-6.61 1.29-2.2 2.85-6.47 3.47-9.5 0.8-3.86 0.83-6.69 0.11-9.5-0.63-2.45-2.41-5.26-4.6-7.25-2.35-2.14-5.97-3.94-10.57-5.25-3.85-1.1-10.15-2.9-14-4-5.45-1.56-7.28-2.57-8.25-4.56-0.9-1.83-0.97-3.31-0.24-5.25 0.56-1.48 2.58-3.5 4.5-4.49 2.41-1.25 4.73-1.64 7.49-1.27 2.2 0.3 4.8 1.34 5.78 2.31 0.98 0.97 1.77 3 1.75 4.51l-0.03 2.75h23c0-9.33-0.67-13.33-1.5-15-0.83-1.65-2.96-4.06-4.75-5.36-1.79-1.3-4.83-2.9-6.75-3.56-1.92-0.66-7.33-1.37-12-1.59-4.67-0.21-10.75 0.01-13.5 0.5zm58.11 1.72c-0.31 0.99-3.96 17.77-8.11 37.29-4.14 19.53-7.75 36.74-8.02 38.25l-0.48 2.75 60.5 0.04c2.05-8.94 2.84-12.33 3.07-13.29 0.4-1.62-1-1.75-19.07-1.75h-19.5c0.78-3.49 1.61-7.2 2.33-10.5l1.33-6 35.83-1c1.8-7.75 2.36-11.01 2.41-12.25l0.1-2.25c-27.13 0-34.98-0.34-34.96-0.75 0.02-0.41 0.83-4.12 1.79-8.25l1.74-7.5 38.8-1 3.13-15.23c-58.32-0.33-60.36-0.22-60.89 1.44zm72.91 0.54c-0.23 0.69-3.84 17.68-8.02 37.75-4.19 20.08-7.81 37.51-8.05 38.75-0.44 2.21-0.29 2.25 9.55 2.25 5.5 0 10-0.34 10-0.75 0-0.41 2.74-13.57 6.09-29.25 3.34-15.68 6.27-28.72 6.5-29 0.22-0.27 0.6-0.27 0.83 0 0.23 0.28 3.5 13.67 7.25 29.77l6.83 29.26c23.64-0.02 30.51-0.37 30.51-0.78 0.01-0.41 3.61-17.63 8.01-38.25 4.4-20.63 8.22-38.29 8.49-39.25 0.45-1.6-0.41-1.73-9.67-1.5l-10.15 0.25c-4.22 19.38-6.96 31.87-8.82 40.27-1.85 8.4-3.71 15.26-4.12 15.25-0.41-0.01-3.27-10.71-6.34-23.77-3.08-13.06-6.01-25.66-6.5-28l-0.91-4.25c-27.05 0-31.16 0.32-31.48 1.25zm94.36 37.83c-13.34 21.49-24.18 39.49-24.07 40 0.1 0.51 4.93 0.81 10.9 0.67l10.72-0.25 8.57-15.5h33l1 16c23.74 0 25-0.18 24.99-1.75-0.01-0.96-2.71-16.6-6.01-34.75-3.3-18.15-6.45-35.36-6.99-38.25l-0.99-5.25h-26.85zm82.32-0.33c-4.53 21.32-8.22 39.32-8.22 40 0.02 0.93 2.89 1.25 11.02 1.25 6.05 0 11.01-0.33 11.01-0.75 0.01-0.41 3.61-17.62 8.01-38.25 4.4-20.62 8.22-38.28 8.49-39.25 0.45-1.59-0.53-1.75-10.8-1.75h-11.29z"/>
+                    <path id="Path 3" class="s1" d="m320.46 53.07c-4.91 8.89-8.82 16.34-8.69 16.55 0.13 0.21 4.96 0.38 10.73 0.38 5.77 0 10.5-0.34 10.5-0.75 0-0.41-0.69-7.72-1.53-16.25-0.83-8.53-1.65-15.64-1.81-15.8-0.16-0.17-4.3 6.98-9.2 15.87z"/>
+                </g>
+            </svg>
+        </div>
+        <nav class="nav-links">
+            <a href="#" onclick="goHome()">🏠 Início</a>
+            <a href="#" onclick="goHome()">📚 Disciplinas</a>
+        </nav>
+    </header>
+
+    <!-- ===== APP CONTAINER ===== -->
+    <div class="app-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <nav class="sidebar" id="sidebar">
+            <h3>📖 Sumário de Estudo</h3>
+            <div class="menu-group">
+                <h4>🇧🇷 Português</h4>
+                <a href="#" data-page="lp-textos">📖 Interpretação textual</a>
+                <a href="#" data-page="lp-ortografia">✍️ Ortografia & Acentuação</a>
+                <a href="#" data-page="lp-pontuacao">🔍 Pontuação</a>
+                <a href="#" data-page="lp-fonefono">🔊 Fonética & Fonologia</a>
+                <a href="#" data-page="lp-morfossintaxe">🧩 Morfossintaxe</a>
+                <a href="#" data-page="lp-sigpalavras">🎭 Significação & Figuras</a>
+            </div>
+            <div class="menu-group">
+                <h4>📐 Matemática</h4>
+                <a href="#" data-page="mt-conjuntos">🧮 Conjuntos</a>
+                <a href="#" data-page="mt-conjnaturais">➕ Números Naturais</a>
+                <a href="#" data-page="mt-conjinteiros">➖ Números Inteiros</a>
+                <a href="#" data-page="mt-conjracionais">➗ Números Racionais</a>
+                <a href="#" data-page="mt-conjreais">🔢 Números Reais</a>
+                <a href="#" data-page="mt-razaoeproporcao">📊 Razão & Proporção</a>
+                <a href="#" data-page="mt-calculoalgebrico">📐 Cálculo Algébrico</a>
+                <a href="#" data-page="mt-equacaoinequacao">⚖️ Equações & Inequações</a>
+                <a href="#" data-page="mt-sistemadecimaltempo">🕐 Sistema Decimal & Tempo</a>
+                <a href="#" data-page="mt-geoplan">📏 Geometria Plana</a>
+            </div>
+            <div class="menu-group">
+                <h4>🔬 Ciências</h4>
+                <a href="#" data-page="ci-materia">🧪 A Matéria</a>
+                <a href="#" data-page="ci-energia">⚡ Energia & Calor</a>
+                <a href="#" data-page="ci-mecanica">⚙️ Mecânica</a>
+                <a href="#" data-page="ci-elemag">💡 Eletricidade & Magnetismo</a>
+                <a href="#" data-page="ci-luzsom">🔦 Luz & Som</a>
+                <a href="#" data-page="ci-seresambiente">🌱 Ecologia</a>
+                <a href="#" data-page="ci-corpohumano">🧬 Corpo Humano</a>
+                <a href="#" data-page="ci-alimentacao">🍎 Alimentação & Higiene</a>
+            </div>
+            <div class="menu-group" style="margin-top:1.5rem; border-top:3px solid #f5a623; padding-top:1.2rem;">
+                <h4>🧠 Quiz & Simulado</h4>
+                <a href="#" data-page="quiz-geral">📝 Quiz Geral (10 questões)</a>
+                <a href="#" data-page="simulado-final">📋 Simulado Final (10 questões)</a>
+            </div>
+        </nav>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content" id="mainContent">
+
+            <!-- ===== HOME ===== -->
+            <div class="page active" id="page-home">
+                <h1>🚀 Rumo à aprovação, Miguel Emídio Daniel!</h1>
+                <div class="ilustracao anim-flutuar" style="font-size:3rem;">
+                    <span class="figura">🌟</span>
+                    <span class="figura">📚</span>
+                    <span class="figura">🏆</span>
+                </div>
+                <p style="font-size:1.3rem; margin-bottom:1.5rem;">Você está prestes a dominar todos os tópicos da prova do SENAI. Cada página foi preparada com <strong>explicações profundas, exemplos múltiplos, exercícios resolvidos e ilustrações animadas</strong> para garantir que você aprenda sem dificuldades.</p>
+                <div style="background:#fff7e9; border-left:8px solid #f5a623; padding:2rem; border-radius:24px; margin:2rem 0;">
+                    <p style="font-size:1.6rem; font-weight:700; color:#0a2b4e;">💪 "O esforço de hoje é o sucesso de amanhã. Você é capaz, Miguel!"</p>
+                    <p style="margin-top:0.6rem; font-size:1.2rem;">— Com orgulho, seu pai Anderson Daniel ❤️</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #0a2b4e, #1a4b7a); color:white; border-radius:40px; padding:2rem 2.5rem; text-align:center;">
+                    <p style="font-size:1.6rem;">📅 A Avaliação é hoje... <strong style="color:#f5a623; font-size:2rem;">Tudo de Bom...</strong></p>
+                    <p style="font-size:1.2rem; margin-top:0.4rem;">Respire fundo, confie no que você estudou e faça o seu melhor, Miguel!</p>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- ===== PÁGINAS DE PORTUGUÊS ===== -->
+            <!-- ========================================================= -->
+
+            <!-- 01.lp.textos.html -->
+            <div class="page" id="page-lp-textos">
+                <h1>📖 Interpretação de textos</h1>
+                <div class="ilustracao anim-flutuar">
+                    <span class="figura">📖</span>
+                    <span class="figura">🧐</span>
+                    <span class="figura">💡</span>
+                </div>
+                <p><strong>Interpretar é entender o que o texto realmente quer dizer.</strong> Vamos aprender todos os detalhes.</p>
+
+                <h2>1. Tipos de texto</h2>
+                <h3>📗 Narrativo</h3>
+                <ul>
+                    <li><strong>Conta uma história</strong> com personagens, tempo, espaço e enredo.</li>
+                    <li>Exemplo: "O menino correu para a escola, mas o portão já estava fechado."</li>
+                    <li><strong>Elementos:</strong> narrador, personagens, tempo, espaço, conflito, clímax, desfecho.</li>
+                </ul>
+                <h3>📘 Descritivo</h3>
+                <ul>
+                    <li><strong>Descreve características</strong> de pessoas, objetos, lugares ou sentimentos.</li>
+                    <li>Exemplo: "A casa era grande, com janelas azuis e um jardim florido."</li>
+                    <li><strong>Palavras-chave:</strong> adjetivos, detalhes sensoriais (visão, tato, olfato).</li>
+                </ul>
+                <h3>📙 Dissertativo</h3>
+                <ul>
+                    <li><strong>Defende uma ideia</strong> com argumentos e evidências.</li>
+                    <li>Exemplo: "A educação é a base da sociedade, pois forma cidadãos críticos."</li>
+                    <li><strong>Estrutura:</strong> introdução (tese), desenvolvimento (argumentos), conclusão.</li>
+                </ul>
+
+                <h2>2. Estratégias de leitura</h2>
+                <div class="passo-a-passo">
+                    <ol>
+                        <li><strong>Leia o texto uma vez</strong> para entender o assunto geral.</li>
+                        <li><strong>Leia novamente</strong> e sublinhe as palavras-chave e ideias principais.</li>
+                        <li><strong>Identifique a tese</strong> em textos dissertativos (a opinião do autor).</li>
+                        <li><strong>Responda as questões</strong> com base no texto, não na sua opinião.</li>
+                    </ol>
+                </div>
+
+                <h2>3. Exercícios resolvidos</h2>
+                <div class="exercicio-resolvido">
+                    <p><strong>Questão 1:</strong> "O homem é um ser social. Desde os primórdios, a convivência em grupo garantiu a sobrevivência. A solidão, portanto, não é natural." Qual a ideia principal?</p>
+                    <div class="resolucao">
+                        <strong>Resolução:</strong> O texto defende que o ser humano é naturalmente social, e a solidão é uma exceção. A tese é "o homem é um ser social".
+                    </div>
+                </div>
+                <div class="exercicio-resolvido">
+                    <p><strong>Questão 2:</strong> "O sol brilhava forte. As crianças brincavam no parque. De repente, a chuva começou." Que tipo de texto é?</p>
+                    <div class="resolucao">
+                        <strong>Resolução:</strong> Narrativo, porque conta uma sequência de ações (brincavam, chuva começou) com tempo e personagens.
+                    </div>
+                </div>
+
+                <div class="dica-prova">💡 Dica de ouro: A resposta sempre está no texto. Nunca invente informações.</div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 02.lp.ortografia.html -->
+            <div class="page" id="page-lp-ortografia">
+                <h1>✍️ Ortografia & Acentuação</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">✍️</span>
+                    <span class="figura">🔤</span>
+                    <span class="figura">✔️</span>
+                </div>
+                <p><strong>Escrever corretamente e usar acentos é fundamental.</strong> Vamos dominar todas as regras.</p>
+
+                <h2>1. Uso das letras (regras práticas)</h2>
+                <table class="tabela-estudo">
+                    <tr><th>Regra</th><th>Exemplo</th><th>Exceção</th></tr>
+                    <tr><td>Antes de E/I usa-se G</td><td>gelo, ginástica</td><td>jeito, jipe (J)</td></tr>
+                    <tr><td>Antes de A/O/U usa-se J</td><td>jato, jogo, junto</td><td>gato, gola (G)</td></tr>
+                    <tr><td>Som de S entre vogais: SS</td><td>passar, pouso</td><td>casa (s único)</td></tr>
+                    <tr><td>Som de Z entre vogais: S</td><td>líquido, análise</td><td>—</td></tr>
+                </table>
+
+                <h2>2. Acentuação gráfica completa</h2>
+                <h3>🔹 Oxítonas (acento na última sílaba)</h3>
+                <ul>
+                    <li>Terminadas em A, E, O, EM: <strong>café, jacaré, parabéns</strong></li>
+                    <li>Exemplo: "Você toma café?" – oxítona "café".</li>
+                </ul>
+                <h3>🔹 Paroxítonas (acento na penúltima sílaba)</h3>
+                <ul>
+                    <li>Terminadas em L, N, R, X, PS: <strong>fácil, tórax, bíceps</strong></li>
+                    <li>Exemplo: "O tórax é uma parte do corpo." – paroxítona "tórax".</li>
+                </ul>
+                <h3>🔹 Proparoxítonas (acento na antepenúltima sílaba)</h3>
+                <ul>
+                    <li><strong>Todas são acentuadas:</strong> lâmpada, matemática, médico.</li>
+                    <li>Exemplo: "A lâmpada queimou." – proparoxítona "lâmpada".</li>
+                </ul>
+                <h3>🔹 Hiatos (I e U sozinhos na sílaba)</h3>
+                <ul>
+                    <li><strong>Saída, baú, país</strong> – acentuados porque o I ou U está sozinho na sílaba.</li>
+                </ul>
+
+                <div class="exemplo-box">
+                    <strong>Resumo prático:</strong> Separe as sílabas, identifique a tônica e aplique a regra. "Saída" → sa-í-da (tônica no "í", hiato, acentua).
+                </div>
+
+                <h2>3. Exercícios</h2>
+                <div class="exercicio-resolvido">
+                    <p>Qual palavra está acentuada corretamente?</p>
+                    <ul>
+                        <li>a) cafe</li>
+                        <li>b) café ✅</li>
+                        <li>c) cafè</li>
+                    </ul>
+                    <div class="resolucao">"café" é oxítona terminada em E, acento correto.</div>
+                </div>
+                <div class="exercicio-resolvido">
+                    <p>Qual das palavras é proparoxítona?</p>
+                    <ul>
+                        <li>a) fácil</li>
+                        <li>b) lâmpada ✅</li>
+                        <li>c) café</li>
+                    </ul>
+                    <div class="resolucao">"lâmpada" tem acento na antepenúltima sílaba (lâm-pa-da).</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 03.lp.pontuacao.html -->
+            <div class="page" id="page-lp-pontuacao">
+                <h1>🔍 Pontuação</h1>
+                <div class="ilustracao anim-mover">
+                    <span class="figura">🔍</span>
+                    <span class="figura">❓</span>
+                    <span class="figura">❗</span>
+                </div>
+                <p><strong>Os sinais de pontuação organizam o texto e evitam confusões.</strong></p>
+
+                <h2>1. Sinais principais</h2>
+                <table class="tabela-estudo">
+                    <tr><th>Sinal</th><th>Uso</th><th>Exemplo</th></tr>
+                    <tr><td>Vírgula (,)</td><td>Separa elementos, vocativos, orações</td><td>"João, o menino alto, chegou."</td></tr>
+                    <tr><td>Ponto e vírgula (;)</td><td>Separa itens complexos ou orações</td><td>"Gosto de estudar; você gosta de ler."</td></tr>
+                    <tr><td>Dois-pontos (:)</td><td>Introduz explicação, citação, enumeração</td><td>"Ele disse: 'Vamos estudar'."</td></tr>
+                    <tr><td>Travessão (—)</td><td>Indica fala de personagem ou destaque</td><td>"— Estou preparado — disse Miguel."</td></tr>
+                </table>
+
+                <h2>2. Regras essenciais</h2>
+                <div class="passo-a-passo">
+                    <ol>
+                        <li><strong>Não use vírgula entre sujeito e predicado.</strong> Exemplo errado: "Os alunos, estudam." (correto: "Os alunos estudam.")</li>
+                        <li><strong>Vírgula antes de "e"</strong> quando as orações têm sujeitos diferentes. Ex: "João correu, e Maria nadou."</li>
+                        <li><strong>Vocativo sempre entre vírgulas.</strong> Ex: "Miguel, você está pronto?"</li>
+                    </ol>
+                </div>
+
+                <h2>3. Exercício</h2>
+                <div class="exercicio-resolvido">
+                    <p>"Não quero ir" vs "Não, quero ir". Qual a diferença?</p>
+                    <div class="resolucao">
+                        <strong>Resolução:</strong> "Não quero ir" = negação (recusa). "Não, quero ir" = negação do que foi dito antes, afirmando que quer ir.
+                    </div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 04.lp.fonefono.html -->
+            <div class="page" id="page-lp-fonefono">
+                <h1>🔊 Fonética & Fonologia</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">🔊</span>
+                    <span class="figura">🔤</span>
+                    <span class="figura">📖</span>
+                </div>
+                <p><strong>Estudo dos sons da fala e da estrutura silábica.</strong></p>
+
+                <h2>1. Vogais, semivogais, consoantes</h2>
+                <ul>
+                    <li><strong>Vogais:</strong> A, E, I, O, U (sílabas).</li>
+                    <li><strong>Semivogais:</strong> I, U (em ditongos, ex: pai, céu).</li>
+                    <li><strong>Consoantes:</strong> demais letras.</li>
+                </ul>
+
+                <h2>2. Encontros vocálicos</h2>
+                <ul>
+                    <li><strong>Ditongo:</strong> vogal + semivogal na mesma sílaba (ex: pai, céu).</li>
+                    <li><strong>Hiato:</strong> duas vogais em sílabas diferentes (ex: saída, país).</li>
+                    <li><strong>Tritongo:</strong> semivogal + vogal + semivogal (ex: Uruguai).</li>
+                </ul>
+
+                <h2>3. Encontros consonantais</h2>
+                <ul>
+                    <li><strong>Consoante + consoante:</strong> br, cr, dr, etc. (ex: braço, crer).</li>
+                    <li><strong>Ditongo + consoante:</strong> ex: trans-por-te.</li>
+                </ul>
+
+                <h2>4. Classificação das palavras</h2>
+                <ul>
+                    <li><strong>Número de sílabas:</strong> monossílaba (pé), dissílaba (café), trissílaba (janela), polissílaba (matemática).</li>
+                    <li><strong>Posição da sílaba tônica:</strong> oxítona (última), paroxítona (penúltima), proparoxítona (antepenúltima).</li>
+                </ul>
+
+                <div class="exemplo-box">
+                    <strong>Exemplo:</strong> "matemática" – po-lis-sí-la-ba, pro-pa-ro-xí-to-na (tônica no "má"? Vamos ver: ma-te-má-ti-ca – tônica no "má").
+                </div>
+
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 05.lp.morfossintaxe.html -->
+            <div class="page" id="page-lp-morfossintaxe">
+                <h1>🧩 Morfossintaxe</h1>
+                <div class="ilustracao anim-flutuar">
+                    <span class="figura">🧩</span>
+                    <span class="figura">📝</span>
+                    <span class="figura">🔗</span>
+                </div>
+                <p><strong>Estudo das classes de palavras e das funções sintáticas dentro da oração.</strong></p>
+
+                <h2>1. Classes de palavras</h2>
+                <ul>
+                    <li><strong>Substantivo:</strong> nomeia seres (casa, amor).</li>
+                    <li><strong>Verbo:</strong> ação, estado, fenômeno (correr, ser, chover).</li>
+                    <li><strong>Adjetivo:</strong> atribui qualidade (bonito, rápido).</li>
+                    <li><strong>Pronome:</strong> substitui ou acompanha o substantivo (ele, meu).</li>
+                    <li><strong>Preposição:</strong> conecta palavras (de, para, com).</li>
+                    <li><strong>Conjunção:</strong> conecta orações (e, mas, porque).</li>
+                </ul>
+
+                <h2>2. Termos da oração</h2>
+                <ul>
+                    <li><strong>Sujeito:</strong> quem pratica a ação. Ex: "Os alunos estudam."</li>
+                    <li><strong>Predicado:</strong> o que se diz do sujeito. Ex: "estudam para a prova."</li>
+                    <li><strong>Predicado verbal:</strong> núcleo é verbo de ação. Ex: "João correu."</li>
+                    <li><strong>Predicado nominal:</strong> núcleo é verbo de ligação + predicativo. Ex: "Maria é inteligente."</li>
+                    <li><strong>Predicado verbo-nominal:</strong> verbo de ação + predicativo. Ex: "João chegou cansado."</li>
+                    <li><strong>Objeto direto:</strong> complemento do verbo sem preposição. Ex: "Eu comprei <u>um livro</u>."</li>
+                    <li><strong>Objeto indireto:</strong> complemento do verbo com preposição. Ex: "Eu gosto <u>de música</u>."</li>
+                    <li><strong>Adjunto adnominal:</strong> modifica o substantivo. Ex: "O <u>carro</u> <u>vermelho</u>."</li>
+                    <li><strong>Adjunto adverbial:</strong> modifica o verbo. Ex: "Ele chegou <u>cedo</u>."</li>
+                </ul>
+
+                <h2>3. Orações e período</h2>
+                <ul>
+                    <li><strong>Frase:</strong> enunciado com sentido completo. Ex: "Que dia lindo!"</li>
+                    <li><strong>Período simples:</strong> uma oração. Ex: "O sol brilha."</li>
+                    <li><strong>Período composto:</strong> duas ou mais orações. Ex: "O sol brilha e as aves cantam."</li>
+                    <li><strong>Oração coordenada:</strong> independente (e, mas, ou, logo).</li>
+                    <li><strong>Oração subordinada:</strong> dependente da principal (que, quando, porque).</li>
+                </ul>
+
+                <div class="exemplo-box">
+                    <strong>Exemplo:</strong> "Os alunos estudam para a prova." – Sujeito: "Os alunos", Predicado verbal: "estudam para a prova".
+                </div>
+
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 06.lp.sigpalavras.html -->
+            <div class="page" id="page-lp-sigpalavras">
+                <h1>🎭 Significação & Figuras</h1>
+                <div class="ilustracao anim-girar">
+                    <span class="figura">🎭</span>
+                    <span class="figura">📝</span>
+                    <span class="figura">✨</span>
+                </div>
+                <p><strong>Entenda os sentidos das palavras e as figuras de linguagem que tornam o texto expressivo.</strong></p>
+
+                <h2>1. Homônimos e parônimos</h2>
+                <ul>
+                    <li><strong>Homônimos:</strong> mesma grafia ou som, significados diferentes (ex: 'cinto' e 'sinto', 'manga' [fruta] e 'manga' [roupa]).</li>
+                    <li><strong>Parônimos:</strong> parecidos na grafia e som (ex: 'comprimento' e 'cumprimento', 'descrição' e 'discrição').</li>
+                </ul>
+
+                <h2>2. Sinônimos e antônimos</h2>
+                <ul>
+                    <li><strong>Sinônimos:</strong> mesmo significado (ex: feliz / contente).</li>
+                    <li><strong>Antônimos:</strong> significado oposto (ex: feliz / triste).</li>
+                </ul>
+
+                <h2>3. Figuras de linguagem</h2>
+                <ul>
+                    <li><strong>Metáfora:</strong> comparação sem 'como'. Ex: "Você é minha luz."</li>
+                    <li><strong>Metonímia:</strong> substituição por contiguidade. Ex: "Tomei um café" (a bebida).</li>
+                    <li><strong>Antítese:</strong> oposição. Ex: "amor e ódio".</li>
+                    <li><strong>Prosopopeia (personificação):</strong> atribuição de características humanas a objetos. Ex: "O vento uivava."</li>
+                    <li><strong>Catacrese:</strong> uso de uma palavra em sentido figurado por falta de termo próprio. Ex: "cabeça do prego", "boca da garrafa".</li>
+                </ul>
+
+                <div class="exemplo-box">
+                    <strong>Exemplo:</strong> "O tempo é um rio que corre." – metáfora (tempo comparado a rio). "Não consigo ouvir a <u>cabeça do prego</u>" – catacrese.
+                </div>
+
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- ===== PÁGINAS DE MATEMÁTICA ===== -->
+            <!-- ========================================================= -->
+
+            <!-- 01.mt.conjuntos.html -->
+            <div class="page" id="page-mt-conjuntos">
+                <h1>🧮 Conjuntos</h1>
+                <div class="ilustracao anim-flutuar">
+                    <span class="figura">🔵</span>
+                    <span class="figura">🟢</span>
+                    <span class="figura">🟡</span>
+                </div>
+                <p><strong>Conjunto é uma coleção de elementos.</strong> Por exemplo: conjunto das vogais {A, E, I, O, U}.</p>
+
+                <h2>1. Representação</h2>
+                <ul>
+                    <li><strong>Enumeração:</strong> A = {1, 2, 3}</li>
+                    <li><strong>Diagrama de Venn:</strong> círculos que mostram a relação entre conjuntos.</li>
+                    <li><strong>Descrição:</strong> A = {x | x é número par}</li>
+                </ul>
+
+                <h2>2. Relações</h2>
+                <ul>
+                    <li><strong>Pertinência:</strong> ∈ (pertence), ∉ (não pertence). Ex: 2 ∈ {1,2,3}, 4 ∉ {1,2,3}.</li>
+                    <li><strong>Inclusão:</strong> ⊂ (está contido), ⊄ (não está contido). Ex: {1,2} ⊂ {1,2,3}, {4} ⊄ {1,2,3}.</li>
+                </ul>
+
+                <h2>3. Operações</h2>
+                <ul>
+                    <li><strong>União (∪):</strong> elementos que pertencem a pelo menos um conjunto. Ex: {1,2} ∪ {2,3} = {1,2,3}.</li>
+                    <li><strong>Intersecção (∩):</strong> elementos comuns a ambos. Ex: {1,2} ∩ {2,3} = {2}.</li>
+                    <li><strong>Diferença (—):</strong> elementos do primeiro que não estão no segundo. Ex: {1,2,3} — {2} = {1,3}.</li>
+                    <li><strong>Produto cartesiano (×):</strong> pares ordenados. Ex: {1,2} × {A,B} = {(1,A), (1,B), (2,A), (2,B)}.</li>
+                </ul>
+
+                <div class="exemplo-box">
+                    <strong>Exemplo visual:</strong> A = {⭐, 🌟}, B = {🌟, 🌙}. <br>
+                    A ∪ B = {⭐, 🌟, 🌙} <br>
+                    A ∩ B = {🌟}
+                </div>
+
+                <h2>4. Exercício</h2>
+                <div class="exercicio-resolvido">
+                    <p>Dados A = {1, 2, 3, 4} e B = {3, 4, 5, 6}, calcule A ∩ B.</p>
+                    <div class="resolucao">A ∩ B = {3, 4} (elementos comuns).</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 02.mt.conjnaturais.html -->
+            <div class="page" id="page-mt-conjnaturais">
+                <h1>➕ Números Naturais (N)</h1>
+                <div class="ilustracao anim-girar">
+                    <span class="figura">🔢</span>
+                    <span class="figura">➕</span>
+                    <span class="figura">➖</span>
+                </div>
+                <p><strong>Números naturais: 0, 1, 2, 3, …</strong> Usamos para contar e ordenar.</p>
+
+                <h2>1. Operações</h2>
+                <ul>
+                    <li><strong>Adição:</strong> 5 + 3 = 8</li>
+                    <li><strong>Subtração:</strong> 8 - 3 = 5</li>
+                    <li><strong>Multiplicação:</strong> 4 × 3 = 12</li>
+                    <li><strong>Divisão:</strong> 12 ÷ 3 = 4</li>
+                    <li><strong>Potenciação:</strong> 2³ = 8</li>
+                    <li><strong>Radiciação:</strong> √9 = 3</li>
+                </ul>
+
+                <h2>2. Divisibilidade</h2>
+                <ul>
+                    <li><strong>Múltiplos:</strong> 6 é múltiplo de 3.</li>
+                    <li><strong>Divisores:</strong> 6 tem divisores 1,2,3,6.</li>
+                    <li><strong>Números primos:</strong> têm apenas dois divisores (1 e ele mesmo). Ex: 2,3,5,7,11.</li>
+                    <li><strong>MMC:</strong> mínimo múltiplo comum. Ex: MMC(4,6)=12.</li>
+                    <li><strong>MDC:</strong> máximo divisor comum. Ex: MDC(8,12)=4.</li>
+                </ul>
+
+                <div class="exercicio-resolvido">
+                    <p>Calcule o MMC de 6 e 8.</p>
+                    <div class="resolucao">6 = 2×3, 8 = 2³. MMC = 2³×3 = 24.</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 03.mt.conjinteiros.html -->
+            <div class="page" id="page-mt-conjinteiros">
+                <h1>➖ Números Inteiros (Z)</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">➖</span>
+                    <span class="figura">➕</span>
+                    <span class="figura">❄️</span>
+                </div>
+                <p><strong>Inteiros: … -3, -2, -1, 0, 1, 2, 3, …</strong> Incluem os negativos.</p>
+
+                <h2>1. Operações</h2>
+                <ul>
+                    <li><strong>Soma de sinais iguais:</strong> (-3) + (-2) = -5</li>
+                    <li><strong>Soma de sinais diferentes:</strong> (-5) + 3 = -2</li>
+                    <li><strong>Multiplicação/divisão:</strong> (-) × (-) = +; (-) × (+) = -</li>
+                </ul>
+
+                <h2>2. Propriedades</h2>
+                <ul>
+                    <li><strong>Comutativa:</strong> a+b = b+a</li>
+                    <li><strong>Associativa:</strong> (a+b)+c = a+(b+c)</li>
+                    <li><strong>Elemento neutro:</strong> a+0 = a</li>
+                    <li><strong>Inverso aditivo:</strong> a + (-a) = 0</li>
+                </ul>
+
+                <div class="exercicio-resolvido">
+                    <p>Calcule (-12) + 5.</p>
+                    <div class="resolucao">(-12) + 5 = -7.</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 04.mt.conjracionais.html -->
+            <div class="page" id="page-mt-conjracionais">
+                <h1>➗ Números Racionais (Q)</h1>
+                <div class="ilustracao anim-mover">
+                    <span class="figura">➗</span>
+                    <span class="figura">🍕</span>
+                    <span class="figura">📏</span>
+                </div>
+                <p><strong>Racionais: números que podem ser escritos na forma a/b, com b ≠ 0.</strong></p>
+
+                <h2>1. Representação</h2>
+                <ul>
+                    <li><strong>Fracionária:</strong> 3/4, 1/2.</li>
+                    <li><strong>Decimal:</strong> 0,75; 0,5.</li>
+                </ul>
+
+                <h2>2. Operações</h2>
+                <ul>
+                    <li><strong>Soma:</strong> 1/2 + 1/3 = 5/6</li>
+                    <li><strong>Multiplicação:</strong> 2/3 × 3/4 = 6/12 = 1/2</li>
+                    <li><strong>Divisão:</strong> (2/3) ÷ (4/5) = (2/3) × (5/4) = 10/12 = 5/6</li>
+                </ul>
+
+                <div class="exercicio-resolvido">
+                    <p>Calcule 1/4 + 2/5.</p>
+                    <div class="resolucao">MMC(4,5)=20 → 5/20 + 8/20 = 13/20.</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 05.mt.conjreais.html -->
+            <div class="page" id="page-mt-conjreais">
+                <h1>🔢 Números Reais (R)</h1>
+                <div class="ilustracao anim-flutuar">
+                    <span class="figura">🔢</span>
+                    <span class="figura">π</span>
+                    <span class="figura">√2</span>
+                </div>
+                <p><strong>Reais: todos os números racionais e irracionais.</strong></p>
+
+                <h2>1. Irracionais</h2>
+                <ul>
+                    <li>Dízimas não periódicas: π, √2, √3.</li>
+                    <li>Exemplo: √2 ≈ 1,414213…</li>
+                </ul>
+
+                <h2>2. Operações com radicais</h2>
+                <ul>
+                    <li><strong>Soma:</strong> √2 + √2 = 2√2</li>
+                    <li><strong>Multiplicação:</strong> √2 × √3 = √6</li>
+                    <li><strong>Divisão:</strong> √8 ÷ √2 = √4 = 2</li>
+                </ul>
+
+                <div class="exercicio-resolvido">
+                    <p>Simplifique √12.</p>
+                    <div class="resolucao">√12 = √(4×3) = 2√3.</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 06.mt.razaoeproporcao.html -->
+            <div class="page" id="page-mt-razaoeproporcao">
+                <h1>📊 Razão & Proporção</h1>
+                <div class="ilustracao anim-mover">
+                    <span class="figura">📊</span>
+                    <span class="figura">⚖️</span>
+                    <span class="figura">📈</span>
+                </div>
+                <p><strong>Comparação entre grandezas e aplicações em regra de três e porcentagem.</strong></p>
+
+                <h2>1. Razão e proporção</h2>
+                <ul>
+                    <li><strong>Razão:</strong> a/b. Ex: 10/2 = 5.</li>
+                    <li><strong>Proporção:</strong> a/b = c/d. Ex: 2/3 = 4/6.</li>
+                </ul>
+
+                <h2>2. Grandezas</h2>
+                <ul>
+                    <li><strong>Diretamente proporcionais:</strong> velocidade e distância.</li>
+                    <li><strong>Inversamente proporcionais:</strong> velocidade e tempo.</li>
+                </ul>
+
+                <h2>3. Regra de três simples</h2>
+                <div class="exemplo-box">
+                    <strong>Exemplo:</strong> 5 m custam R$ 40. 8 m custam? 5→40, 8→x → x=64.
+                </div>
+
+                <h2>4. Porcentagem</h2>
+                <ul>
+                    <li>20% de 200 = 40.</li>
+                    <li>Desconto de 25% sobre R$ 80 = R$ 60.</li>
+                </ul>
+
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 07.mt.calculoalgebrico.html -->
+            <div class="page" id="page-mt-calculoalgebrico">
+                <h1>📐 Cálculo Algébrico</h1>
+                <div class="ilustracao anim-flutuar">
+                    <span class="figura">📐</span>
+                    <span class="figura">✏️</span>
+                    <span class="figura">📝</span>
+                </div>
+                <p><strong>Monômios, polinômios, produtos notáveis e fatoração.</strong></p>
+
+                <h2>1. Produtos notáveis</h2>
+                <ul>
+                    <li>(a+b)² = a² + 2ab + b²</li>
+                    <li>(a-b)² = a² - 2ab + b²</li>
+                    <li>(a+b)(a-b) = a² - b²</li>
+                </ul>
+
+                <h2>2. Fatoração</h2>
+                <ul>
+                    <li>Fator comum: ax + ay = a(x+y)</li>
+                    <li>Diferença de quadrados: x² - 9 = (x+3)(x-3)</li>
+                </ul>
+
+                <div class="exercicio-resolvido">
+                    <p>Fatore x² - 25.</p>
+                    <div class="resolucao">x² - 25 = (x+5)(x-5).</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 08.mt.equacaoinequacao.html -->
+            <div class="page" id="page-mt-equacaoinequacao">
+                <h1>⚖️ Equações & Inequações</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">⚖️</span>
+                    <span class="figura">❓</span>
+                    <span class="figura">✔️</span>
+                </div>
+                <p><strong>Resolução de equações do 1º e 2º grau, sistemas e inequações.</strong></p>
+
+                <h2>1. Equação 1º grau</h2>
+                <p>2x - 4 = 0 → x = 2.</p>
+
+                <h2>2. Sistema</h2>
+                <p>{ x + y = 10, x - y = 2 } → x=6, y=4.</p>
+
+                <h2>3. Equação 2º grau (fatoração)</h2>
+                <p>x² - 5x + 6 = 0 → (x-2)(x-3)=0 → x=2 ou 3.</p>
+
+                <h2>4. Inequação</h2>
+                <p>-2x > 6 → x < -3.</p>
+
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 09.mt.sistemadecimaltempo.html -->
+            <div class="page" id="page-mt-sistemadecimaltempo">
+                <h1>🕐 Sistema Decimal & Medidas de Tempo</h1>
+                <div class="ilustracao anim-girar">
+                    <span class="figura">⏱️</span>
+                    <span class="figura">📏</span>
+                    <span class="figura">⚖️</span>
+                </div>
+                <p><strong>Unidades de comprimento, superfície, massa, volume, capacidade e tempo.</strong></p>
+
+                <table class="tabela-estudo">
+                    <tr><th>Grandeza</th><th>Unidade</th><th>Conversão</th></tr>
+                    <tr><td>Comprimento</td><td>metro (m)</td><td>1 km = 1000 m</td></tr>
+                    <tr><td>Superfície</td><td>metro² (m²)</td><td>1 km² = 1.000.000 m²</td></tr>
+                    <tr><td>Massa</td><td>grama (g)</td><td>1 kg = 1000 g</td></tr>
+                    <tr><td>Volume</td><td>metro³ (m³)</td><td>1 m³ = 1000 L</td></tr>
+                    <tr><td>Capacidade</td><td>litro (L)</td><td>1 L = 1000 mL</td></tr>
+                    <tr><td>Tempo</td><td>segundo (s)</td><td>1 h = 3600 s</td></tr>
+                </table>
+
+                <div class="exercicio-resolvido">
+                    <p>Converta 2 horas para segundos.</p>
+                    <div class="resolucao">2 h = 2 × 3600 = 7200 s.</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 10.mt.geoplan.html -->
+            <div class="page" id="page-mt-geoplan">
+                <h1>📏 Geometria Plana</h1>
+                <div class="ilustracao anim-girar">
+                    <span class="figura">📏</span>
+                    <span class="figura">📐</span>
+                    <span class="figura">📐</span>
+                </div>
+                <p><strong>Ângulos, paralelismo, Tales, Pitágoras, trigonometria, quadriláteros, círculo, perímetro e área.</strong></p>
+
+                <h2>1. Teorema de Pitágoras</h2>
+                <p>a² = b² + c². Ex: catetos 3 e 4 → hip = 5.</p>
+
+                <h2>2. Área e perímetro</h2>
+                <ul>
+                    <li>Triângulo: A = (b × h)/2</li>
+                    <li>Quadrado: A = L², P = 4L</li>
+                    <li>Círculo: A = πr², C = 2πr</li>
+                </ul>
+
+                <div class="exercicio-resolvido">
+                    <p>Calcule a área de um círculo com raio 7 cm (π=3,14).</p>
+                    <div class="resolucao">A = 3,14 × 49 = 153,86 cm².</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- ===== PÁGINAS DE CIÊNCIAS ===== -->
+            <!-- ========================================================= -->
+
+            <!-- 01.ci.materia.html -->
+            <div class="page" id="page-ci-materia">
+                <h1>🧪 A Matéria</h1>
+                <div class="ilustracao anim-flutuar">
+                    <span class="figura">🧊</span>
+                    <span class="figura">💧</span>
+                    <span class="figura">☁️</span>
+                </div>
+                <p><strong>Matéria é tudo que tem massa e ocupa espaço.</strong></p>
+
+                <h2>1. Substâncias e estados</h2>
+                <ul>
+                    <li>Simples: O₂, Fe. Composta: H₂O, CO₂.</li>
+                    <li>Estados: sólido, líquido, gasoso.</li>
+                    <li>Mudanças: fusão, vaporização, condensação, solidificação.</li>
+                </ul>
+
+                <h2>2. Misturas e separação</h2>
+                <ul>
+                    <li>Filtração, destilação, decantação, centrifugação.</li>
+                </ul>
+
+                <h2>3. Ligações</h2>
+                <ul>
+                    <li>Iônica: metal + não metal (NaCl).</li>
+                    <li>Molecular: não metal + não metal (H₂O).</li>
+                </ul>
+
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 02.ci.energia.html -->
+            <div class="page" id="page-ci-energia">
+                <h1>⚡ Energia & Calor</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">⚡</span>
+                    <span class="figura">🔥</span>
+                    <span class="figura">🌡️</span>
+                </div>
+                <p><strong>Formas de energia, escalas termométricas, propagação do calor, dilatação.</strong></p>
+
+                <h2>1. Escalas</h2>
+                <ul>
+                    <li>Celsius: 0°C (gelo), 100°C (ebulição).</li>
+                    <li>Fahrenheit: 32°F, 212°F.</li>
+                    <li>Kelvin: K = °C + 273.</li>
+                </ul>
+
+                <h2>2. Propagação</h2>
+                <ul>
+                    <li>Condução (sólidos), convecção (fluidos), radiação (sem contato).</li>
+                </ul>
+
+                <div class="exercicio-resolvido">
+                    <p>Transforme 30°C para Kelvin.</p>
+                    <div class="resolucao">K = 30 + 273 = 303 K.</div>
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 03.ci.mecanica.html -->
+            <div class="page" id="page-ci-mecanica">
+                <h1>⚙️ Mecânica</h1>
+                <div class="ilustracao anim-girar">
+                    <span class="figura">⚙️</span>
+                    <span class="figura">📐</span>
+                    <span class="figura">⚖️</span>
+                </div>
+                <p><strong>MRU, MRUV, máquinas simples, pressão, Pascal, Arquimedes.</strong></p>
+
+                <h2>1. MRU</h2>
+                <p>v = Δs/Δt. Ex: 60 km/h percorre 120 km em 2 h.</p>
+
+                <h2>2. MRUV</h2>
+                <p>v = v₀ + at, Δs = v₀t + at²/2.</p>
+
+                <h2>3. Máquinas simples</h2>
+                <ul>
+                    <li>Alavanca, roldana, plano inclinado.</li>
+                </ul>
+
+                <div class="exemplo-box">
+                    <strong>Arquimedes:</strong> Um navio flutua porque desloca água cujo peso é igual ao seu.
+                </div>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 04.ci.elemag.html -->
+            <div class="page" id="page-ci-elemag">
+                <h1>💡 Eletricidade & Magnetismo</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">💡</span>
+                    <span class="figura">🧲</span>
+                    <span class="figura">⚡</span>
+                </div>
+                <p><strong>Condutores, isolantes e noções de magnetismo.</strong></p>
+
+                <ul>
+                    <li>Condutores: metais. Isolantes: borracha, plástico.</li>
+                    <li>Ímãs: polos iguais se repelem, opostos se atraem.</li>
+                    <li>Corrente elétrica gera campo magnético.</li>
+                </ul>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 05.ci.luzsom.html -->
+            <div class="page" id="page-ci-luzsom">
+                <h1>🔦 Luz & Som</h1>
+                <div class="ilustracao anim-flutuar">
+                    <span class="figura">🔦</span>
+                    <span class="figura">🎵</span>
+                    <span class="figura">🌈</span>
+                </div>
+                <p><strong>Propagação, reflexão, refração, lentes, câmara, cores, som, frequência.</strong></p>
+
+                <ul>
+                    <li>Luz: propagação retilínea, reflexão (espelhos), refração (lentes).</li>
+                    <li>Som: onda sonora, frequência, velocidade no ar ~340 m/s.</li>
+                </ul>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 06.ci.seresambiente.html -->
+            <div class="page" id="page-ci-seresambiente">
+                <h1>🌱 Ecologia</h1>
+                <div class="ilustracao anim-mover">
+                    <span class="figura">🌱</span>
+                    <span class="figura">🌍</span>
+                    <span class="figura">🐦</span>
+                </div>
+                <p><strong>Noções básicas de ecologia.</strong></p>
+
+                <ul>
+                    <li>Ecossistema: seres vivos + ambiente.</li>
+                    <li>Cadeia alimentar: produtor → consumidor → decompositor.</li>
+                    <li>Biodiversidade: variedade de espécies.</li>
+                </ul>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 07.ci.corpohumano.html -->
+            <div class="page" id="page-ci-corpohumano">
+                <h1>🧬 Corpo Humano</h1>
+                <div class="ilustracao anim-mover">
+                    <span class="figura">🧬</span>
+                    <span class="figura">🫀</span>
+                    <span class="figura">🧠</span>
+                </div>
+                <p><strong>Tecidos, órgãos, aparelhos e sistemas.</strong></p>
+
+                <ul>
+                    <li>Ósseo e muscular: sustentação, movimento.</li>
+                    <li>Circulatório: coração, vasos – transporte.</li>
+                    <li>Respiratório: pulmões – trocas gasosas.</li>
+                    <li>Digestivo: absorção de nutrientes.</li>
+                    <li>Sensorial: visão, audição, tato, olfato, paladar.</li>
+                </ul>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- 08.ci.alimentacao.html -->
+            <div class="page" id="page-ci-alimentacao">
+                <h1>🍎 Alimentação & Higiene</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">🍎</span>
+                    <span class="figura">🧼</span>
+                    <span class="figura">🦠</span>
+                </div>
+                <p><strong>Tipos de alimentos, higiene alimentar e doenças parasitárias.</strong></p>
+
+                <ul>
+                    <li>Carboidratos (energia), proteínas (crescimento), gorduras (reserva), vitaminas (proteção).</li>
+                    <li>Higiene: lavar as mãos, alimentos, evitar contaminações.</li>
+                    <li>Doenças parasitárias: verminoses, amebíase, malária.</li>
+                </ul>
+                <button class="btn-voltar" onclick="goHome()">← Voltar ao sumário</button>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- ===== QUIZ E SIMULADO ===== -->
+            <!-- ========================================================= -->
+
+            <!-- Quiz Geral -->
+            <div class="page" id="page-quiz-geral">
+                <h1>🧠 Quiz Geral (10 questões)</h1>
+                <div class="ilustracao anim-piscar">
+                    <span class="figura">🧠</span>
+                    <span class="figura">❓</span>
+                    <span class="figura">⭐</span>
+                </div>
+                <p><strong>Teste seus conhecimentos em todas as disciplinas.</strong> Você consegue!</p>
+                <div class="quiz-container" id="quizContainer">
+                    <div id="quizQuestions"></div>
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; align-items:center;">
+                        <button class="quiz-btn" id="quizSubmitBtn">✅ Corrigir todas</button>
+                        <span class="quiz-score" id="quizScoreDisplay">0 / 10</span>
+                    </div>
+                    <div style="margin-top:1.2rem;">
+                        <button class="quiz-btn" style="background:#6c757d;" id="quizResetBtn">↻ Resetar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulado Final -->
+            <div class="page" id="page-simulado-final">
+                <h1>📋 Simulado Final (10 questões)</h1>
+                <div class="ilustracao anim-girar">
+                    <span class="figura">📝</span>
+                    <span class="figura">⏳</span>
+                    <span class="figura">🎯</span>
+                </div>
+                <p><strong>Este simulado é como a prova real.</strong> Respire fundo e mostre todo o seu conhecimento.</p>
+                <div class="quiz-container" id="simuladoContainer">
+                    <div id="simuladoQuestions"></div>
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; align-items:center;">
+                        <button class="quiz-btn" id="simuladoSubmitBtn">✅ Corrigir</button>
+                        <span class="quiz-score" id="simuladoScoreDisplay">0 / 10</span>
+                    </div>
+                    <div style="margin-top:1.2rem;">
+                        <button class="quiz-btn" style="background:#6c757d;" id="simuladoResetBtn">↻ Resetar</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p><strong>PreparaSENAI</strong> — preparatório online completo</p>
+        <div class="frase-footer">"O conhecimento é a luz que guia seu futuro, Miguel. Continue brilhando!" — Anderson Daniel</div>
+        <p style="margin-top:0.6rem;">Conteúdo baseado no edital oficial SENAI 2026 • Todos os direitos reservados</p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== NAVEGAÇÃO =====
+        const sidebarLinks = document.querySelectorAll('.sidebar .menu-group a');
+        const pages = document.querySelectorAll('.page');
+
+        function goHome() {
+            pages.forEach(p => p.classList.remove('active'));
+            const home = document.getElementById('page-home');
+            if (home) home.classList.add('active');
+            sidebarLinks.forEach(link => link.classList.remove('active-page'));
+            window.location.hash = 'home';
+        }
+
+        function showPage(pageId) {
+            pages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active-page');
+                if (link.dataset.page === pageId) link.classList.add('active-page');
+            });
+            window.location.hash = pageId;
+        }
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.dataset.page;
+                if (pageId) showPage(pageId);
+            });
+        });
+
+        function handleHash() {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && hash !== 'home') {
+                if (document.getElementById('page-' + hash)) {
+                    showPage(hash);
+                    return;
+                }
+            }
+            goHome();
+        }
+
+        window.addEventListener('hashchange', handleHash);
+        window.addEventListener('load', handleHash);
+
+        document.querySelectorAll('.topbar .nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                goHome();
+            });
+        });
+        document.querySelectorAll('.btn-voltar').forEach(btn => {
+            btn.addEventListener('click', goHome);
+        });
+
+        if (!window.location.hash || window.location.hash === '#') goHome();
+
+        // ===== QUIZ E SIMULADO =====
+        const quizQuestions = [
+            { q: 'Qual figura de linguagem substitui uma palavra por outra com relação de contiguidade?', opts: ['Metáfora', 'Metonímia', 'Catacrese', 'Prosopopeia'], correct: 1 },
+            { q: 'Qual é o MDC entre 24 e 36?', opts: ['6', '8', '12', '18'], correct: 2 },
+            { q: 'Na propagação do calor, o processo sem deslocamento de matéria é:', opts: ['Convecção', 'Condução', 'Radiação', 'Irradiação'], correct: 1 },
+            { q: '"Não saia antes que eu volte" – a oração subordinada é:', opts: ['Temporal', 'Condicional', 'Consecutiva', 'Final'], correct: 0 },
+            { q: 'Grandeza A inversamente proporcional a B: A=6, B=10. A quando B=15?', opts: ['4', '5', '9', '3'], correct: 0 },
+            { q: 'Qual é o resultado de 2 + 2 × 2?', opts: ['4', '6', '8', '0'], correct: 1 },
+            { q: 'Qual palavra é paroxítona?', opts: ['café', 'lâmpada', 'tórax', 'som'], correct: 2 },
+            { q: 'Qual é a função do coração?', opts: ['Bombear sangue', 'Filtrar o ar', 'Produzir alimentos', 'Movimentar ossos'], correct: 0 },
+            { q: 'Na proporção 2/3 = 4/x, qual é x?', opts: ['4', '6', '8', '12'], correct: 1 },
+            { q: 'Qual figura de linguagem usa "como"?', opts: ['Metáfora', 'Comparação', 'Metonímia', 'Antítese'], correct: 1 }
+        ];
+
+        let quizSubmitted = false;
+
+        function renderQuiz(containerId, questions, submitBtnId, scoreDisplayId, resetBtnId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let html = '';
+            questions.forEach((q, index) => {
+                html += `<div class="quiz-question" data-qindex="${index}">`;
+                html += `<p>${index+1}. ${q.q}</p><div class="options">`;
+                q.opts.forEach((opt, oi) => {
+                    const disabled = quizSubmitted ? 'disabled' : '';
+                    html += `<label data-optindex="${oi}" data-qindex="${index}">
+                                <input type="radio" name="${containerId}q${index}" value="${oi}" ${disabled}> ${opt}
+                             </label>`;
+                });
+                html += `</div><div class="quiz-result" id="${containerId}result-q${index}"></div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function markQuiz(containerId, questions, scoreDisplayId) {
+            const labels = document.querySelectorAll(`#${containerId} .options label`);
+            labels.forEach(l => l.classList.remove('correct', 'wrong'));
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                const selected = document.querySelector(`#${containerId} input[name="${containerId}q${index}"]:checked`);
+                const resultDiv = document.getElementById(`${containerId}result-q${index}`);
+                if (!resultDiv) return;
+                if (selected) {
+                    const val = parseInt(selected.value);
+                    const isCorrect = (val === q.correct);
+                    if (isCorrect) correctCount++;
+                    const labelsQ = document.querySelectorAll(`#${containerId} .quiz-question[data-qindex="${index}"] .options label`);
+                    labelsQ.forEach((label, li) => {
+                        const optIdx = parseInt(label.dataset.optindex);
+                        if (optIdx === q.correct) label.classList.add('correct');
+                        else if (optIdx === val && !isCorrect) label.classList.add('wrong');
+                    });
+                    resultDiv.innerHTML = isCorrect ? '✅ Correto!' : `❌ Incorreto. Resposta: ${q.opts[q.correct]}`;
+                    resultDiv.style.color = isCorrect ? '#155724' : '#721c24';
+                } else {
+                    resultDiv.innerHTML = '⚠️ Não respondida.';
+                    resultDiv.style.color = '#856404';
+                }
+            });
+            document.getElementById(scoreDisplayId).textContent = `${correctCount} / ${questions.length}`;
+            quizSubmitted = true;
+        }
+
+        function resetQuiz(containerId, questions, scoreDisplayId) {
+            quizSubmitted = false;
+            renderQuiz(containerId, questions, null, scoreDisplayId, null);
+            document.getElementById(scoreDisplayId).textContent = '0 / ' + questions.length;
+            document.querySelectorAll(`#${containerId} input[type="radio"]`).forEach(el => el.disabled = false);
+            document.querySelectorAll(`#${containerId} .options label`).forEach(el => el.classList.remove('correct','wrong'));
+            document.querySelectorAll(`#${containerId} .quiz-result`).forEach(el => el.innerHTML = '');
+        }
+
+        renderQuiz('quizQuestions', quizQuestions, null, 'quizScoreDisplay', null);
+        document.getElementById('quizSubmitBtn').addEventListener('click', function() {
+            markQuiz('quizQuestions', quizQuestions, 'quizScoreDisplay');
+        });
+        document.getElementById('quizResetBtn').addEventListener('click', function() {
+            resetQuiz('quizQuestions', quizQuestions, 'quizScoreDisplay');
+        });
+
+        // ===== SIMULADO =====
+        const simuladoQuestions = quizQuestions;
+        let simuladoSubmitted = false;
+        renderQuiz('simuladoQuestions', simuladoQuestions, null, 'simuladoScoreDisplay', null);
+        document.getElementById('simuladoSubmitBtn').addEventListener('click', function() {
+            markQuiz('simuladoQuestions', simuladoQuestions, 'simuladoScoreDisplay');
+        });
+        document.getElementById('simuladoResetBtn').addEventListener('click', function() {
+            resetQuiz('simuladoQuestions', simuladoQuestions, 'simuladoScoreDisplay');
+        });
+    </script>
+</body>
+</html>
